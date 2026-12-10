@@ -109,7 +109,7 @@ var $=function(id){return document.getElementById(id)};
 var TOKEN_KEY="xbsend.auth";
 // Pattern codes as used by Omar's existing sender (map A).
 var PATTERN={center:1,spiral:2,circular:3};
-var LIMITS={dose:[5,31],grind:[1,80],pours:[2,5],ml:[10,127],temp:[40,95],pause:[0,60],flow:[3.0,3.5]};
+var LIMITS={dose:[5,31],grind:[1,80],pours:[2,9],ml:[10,127],temp:[40,95],pause:[0,60],flow:[3.0,3.5]};
 var rec=null,auth=null;
 
 function store(){try{var s=localStorage;s.setItem("_t","1");s.removeItem("_t");return s}catch(e){return null}}
@@ -134,7 +134,7 @@ function validate(r){
   rng(r.dose,"dose","Dose (g)");
   if(!r.external)rng(r.grind,"grind","Built-in grind");
   if(!r.external&&!(r.rpm>=60&&r.rpm<=120))out.push("RPM must be 60–120 (got "+r.rpm+").");
-  if(!Array.isArray(r.pours)||r.pours.length<LIMITS.pours[0]||r.pours.length>LIMITS.pours[1])out.push("Use 2–5 pours.");
+  if(!Array.isArray(r.pours)||r.pours.length<LIMITS.pours[0]||r.pours.length>LIMITS.pours[1])out.push("Use 2–9 pours.");
   else r.pours.forEach(function(p,i){var n=i?"Pour "+(i+1):"Bloom";
     rng(p.ml,"ml",n+" volume");rng(p.temp,"temp",n+" temperature");rng(p.pause,"pause",n+" pause");rng(p.flow,"flow",n+" flow");
     if(!(p.pattern in PATTERN))out.push(n+": pattern must be spiral, circular or center.");
